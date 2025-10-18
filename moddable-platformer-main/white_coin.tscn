@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8xtma1fvxfvb"]
+
+[ext_resource type="Script" path="res://white_coin.gd" id="1_8xiwo"]
+[ext_resource type="Texture2D" uid="uid://bjqboxowe07lw" path="res://assets/items/crystal.png" id="2_avatq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5w0o8"]
+radius = 46.72
+
+[node name="WhiteCoin" type="Area2D"]
+modulate = Color(0.94902, 0.0235294, 0, 1)
+position = Vector2(1086, -250)
+collision_layer = 2
+script = ExtResource("1_8xiwo")
+texture = ExtResource("2_avatq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5w0o8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
